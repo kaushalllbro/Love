@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+<title>Forrrr my lil Pranneeeee ❤️🫂</title>
+<style>
+  :root{
+    --pink:#ff7eb3; --purple:#b388ff; --blue:#80b3ff;
+    --ink:#3a2a4a; --muted:#7a6a8a;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%; margin:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(135deg,#ffd1e3 0%,#e0c8ff 50%,#c8dcff 100%);
+    background-attachment:fixed;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .blob{position:fixed; border-radius:50%; filter:blur(70px); opacity:.55; pointer-events:none;}
+  .b1{width:300px;height:300px;background:#ff9ec7;top:-80px;left:-80px;animation:drift 12s ease-in-out infinite;}
+  .b2{width:340px;height:340px;background:#c4a8ff;top:30%;right:-100px;animation:drift 14s ease-in-out infinite 3s;}
+  .b3{width:380px;height:380px;background:#9ec1ff;bottom:-120px;left:20%;animation:drift 16s ease-in-out infinite 6s;}
+  @keyframes drift{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(30px,-40px) scale(1.1);}}
+
+  .stage{position:relative; height:100dvh; width:100%; display:flex; align-items:center; justify-content:center; padding:16px;}
+  .book{
+    position:relative; width:100%; max-width:460px;
+    height:min(94dvh,860px);
+    border-radius:28px;
+    background:rgba(255,255,255,0.45);
+    border:1px solid rgba(255,255,255,0.6);
+    backdrop-filter:blur(24px) saturate(180%);
+    -webkit-backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:0 25px 60px -20px rgba(180,80,140,0.4), 0 0 0 1px rgba(255,255,255,0.4) inset;
+    overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .ribbon{
+    position:absolute; top:0; left:24px; width:46px; height:64px;
+    background:linear-gradient(135deg,#ff7eb3,#b388ff);
+    border-radius:0 0 8px 8px;
+    box-shadow:0 6px 14px rgba(180,80,140,0.4); z-index:5;
+  }
+  .ribbon::after{content:""; position:absolute; bottom:-10px; left:0; right:0; height:14px; background:inherit; clip-path:polygon(0 0,100% 0,50% 100%);}
+  .header{padding:18px 20px 8px 86px; display:flex; align-items:center; gap:10px; z-index:4;}
+  .header-title{font-family:Georgia,"Times New Roman",serif; font-size:18px; font-weight:700; color:#5a3a6e;}
+  .header-sub{font-size:11px; color:var(--muted); margin-top:2px;}
+  .chapter{position:absolute; top:14px; right:18px; font-family:Georgia,serif; font-style:italic; font-size:12px; color:#8b6aa0; z-index:5;}
+
+  .screens{flex:1; position:relative; display:flex; align-items:center; justify-content:center; padding:20px; overflow:hidden;}
+  .screen{
+    position:absolute; inset:20px;
+    display:none; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center; gap:16px;
+    overflow-y:auto;
+  }
+  .screen.active{display:flex; animation:pageIn .55s cubic-bezier(.22,1,.36,1) both;}
+  @keyframes pageIn{0%{opacity:0; transform:translateX(40px) rotateY(8deg);}100%{opacity:1; transform:translateX(0) rotateY(0);}}
+
+  .emoji-big{font-size:64px; animation:bob 2.6s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+  .card{
+    background:rgba(255,255,255,0.62);
+    border:1px solid rgba(255,255,255,0.7);
+    backdrop-filter:blur(18px);
+    border-radius:22px;
+    padding:20px 20px;
+    box-shadow:0 12px 30px -12px rgba(180,80,140,0.3);
+    max-width:100%;
+  }
+  h1,h2{margin:0; font-family:Georgia,"Times New Roman",serif; color:#3a2a4a; line-height:1.25;}
+  h1{font-size:28px;} h2{font-size:22px;}
+  p{margin:6px 0; font-size:15px; line-height:1.55; color:#4a3a5a;}
+  .muted{color:var(--muted); font-size:14px;}
+
+  .btn{
+    border:none; cursor:pointer; font-weight:700; font-size:16px;
+    padding:14px 26px; border-radius:18px;
+    color:white; transition:transform .15s ease, box-shadow .2s ease;
+    box-shadow:0 10px 24px -8px rgba(180,80,140,0.5);
+  }
+  .btn:active{transform:scale(.95);}
+  .btn-primary{background:linear-gradient(135deg,#ff7eb3,#b388ff);}
+  .btn-yes{background:linear-gradient(135deg,#ff5a8a,#ff7eb3); animation:glow 2s ease-in-out infinite;}
+  .btn-no{background:linear-gradient(135deg,#a8b3c7,#8a9ab2);}
+  .btn-soft{background:rgba(255,255,255,0.7); color:#5a3a6e; box-shadow:0 6px 16px -8px rgba(180,80,140,.3);}
+  @keyframes glow{0%,100%{box-shadow:0 0 18px rgba(255,90,138,.4);}50%{box-shadow:0 0 36px rgba(255,90,138,.85);}}
+  .row{display:flex; gap:12px; width:100%; max-width:300px;}
+  .row .btn{flex:1; padding:14px 8px; font-size:15px;}
+  .col{display:flex; flex-direction:column; gap:10px; width:100%; max-width:300px;}
+  .hint{font-size:11px; color:var(--muted); margin-top:4px;}
+
+  .pageturn{
+    padding:10px 18px 14px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:Georgia,serif; font-style:italic; font-size:12px; color:#8b6aa0;
+    border-top:1px dashed rgba(140,90,170,0.25);
+  }
+  .dots{display:flex; gap:6px;}
+  .dot{width:7px; height:7px; border-radius:50%; background:rgba(140,90,170,.25); transition:all .3s;}
+  .dot.on{background:linear-gradient(135deg,#ff7eb3,#b388ff); transform:scale(1.2);}
+
+  textarea, input[type=text]{
+    width:100%; resize:none; border-radius:16px;
+    border:1px solid rgba(180,140,200,.4);
+    background:rgba(255,255,255,.7);
+    padding:14px; font-size:15px; font-family:inherit; color:var(--ink);
+    outline:none;
+  }
+  textarea:focus, input[type=text]:focus{border-color:#b388ff; box-shadow:0 0 0 3px rgba(179,136,255,.25);}
+
+  .hearts{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
+  .heart{position:absolute; bottom:-40px; font-size:28px; animation:floatUp linear forwards;}
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0); opacity:0;}
+    10%{opacity:1;}
+    100%{transform:translateY(-110vh) rotate(360deg); opacity:0;}
+  }
+
+  #confetti{position:fixed; inset:0; pointer-events:none; z-index:9999;}
+
+  .toast{
+    position:fixed; bottom:30px; left:50%; transform:translateX(-50%);
+    background:rgba(60,30,80,.92); color:white; padding:12px 20px;
+    border-radius:14px; font-size:14px; z-index:1000;
+    opacity:0; transition:opacity .3s, transform .3s;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(-6px);}
+
+  .typewriter::after{content:"▍"; color:#b388ff; animation:blink 1s step-end infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+  /* Reasons checklist */
+  .why{display:flex; flex-direction:column; gap:8px; text-align:left;}
+  .why label{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.6); cursor:pointer; font-size:14px; transition:.2s;}
+  .why label:hover{background:rgba(255,255,255,.85);}
+  .why input{accent-color:#ff5a8a; width:18px; height:18px;}
+
+  /* Memory jar / wishes */
+  .wishlist{display:flex; flex-direction:column; gap:8px; text-align:left; max-height:160px; overflow-y:auto; padding-right:6px;}
+  .wish{padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.65); font-size:14px; display:flex; justify-content:space-between; align-items:center; gap:8px;}
+  .wish small{color:var(--muted); font-size:11px;}
+
+  /* Replies (from RTDB) */
+  .replies{display:flex; flex-direction:column; gap:8px; max-height:180px; overflow-y:auto; padding-right:6px;}
+  .reply{padding:10px 12px; border-radius:14px; background:linear-gradient(135deg, rgba(255,126,179,.18), rgba(179,136,255,.18)); font-size:14px; text-align:left;}
+  .reply small{display:block; color:var(--muted); font-size:11px; margin-top:4px;}
+
+  /* Polaroid */
+  .polaroid{
+    background:white; padding:14px 14px 32px; border-radius:6px;
+    box-shadow:0 10px 30px -10px rgba(0,0,0,.25); transform:rotate(-3deg);
+    font-family:'Caveat',cursive,Georgia,serif; font-size:20px; color:#5a3a6e;
+    width:200px; height:200px; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#ffe4ee,#e8d8ff);
+    text-align:center;
+  }
+
+  /* Heart tap game */
+  .heartgame{position:relative; width:100%; height:160px; background:rgba(255,255,255,.4); border-radius:18px; overflow:hidden;}
+  .tapheart{position:absolute; font-size:32px; cursor:pointer; user-select:none; animation:floatTap 3s linear forwards;}
+  @keyframes floatTap{0%{bottom:-40px; opacity:0;}10%{opacity:1;}100%{bottom:110%; opacity:0;}}
+  .score{position:absolute; top:6px; right:10px; font-weight:700; color:#ff5a8a; background:rgba(255,255,255,.85); padding:3px 10px; border-radius:10px; font-size:13px;}
+
+  @media (max-width:380px){
+    h1{font-size:24px;} h2{font-size:20px;} .emoji-big{font-size:54px;}
+  }
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<canvas id="confetti"></canvas>
+
+<div class="stage">
+  <div class="book">
+    <span class="ribbon"></span>
+    <span class="chapter" id="chapter">Chapter I</span>
+
+    <div class="header">
+      <div>
+        <div class="header-title">For my lil Pranneeeee ❤️🫂</div>
+      </div>
+    </div>
+
+    <div class="screens" id="screens">
+      <!-- 1 INTRO -->
+      <section class="screen active" data-screen="intro">
+        <div class="emoji-big">💖</div>
+        <h1>Oiiiiii Prannee ❤️🫂</h1>
+        <p class="muted">this is something chhota saaa i made for youuu 🥹✨</p>
+        <button class="btn btn-primary" onclick="go('feeling')">Open the Storyyyy</button>
+        <div class="hint">Turn the pageeee maaaa</div>
+      </section>
+
+      <!-- 2 FEELING -->
+      <section class="screen" data-screen="feeling">
+        <div class="emoji-big">✨</div>
+        <div class="card">
+          <p style="font-size:18px;"><span class="typewriter" id="tw"></span></p>
+        </div>
+        <button class="btn btn-primary" onclick="go('reasons')">Nextttttt ❤️</button>
+      </section>
+
+      <!-- 3 REASONS -->
+      <section class="screen" data-screen="reasons">
+        <div class="emoji-big">🌸</div>
+        <div class="card" style="width:100%;">
+          <h2>Just a little pauseee 🫶</h2>
+          <p class="muted">I Miss Youuuuuu</p>
+        </div>
+        <button class="btn btn-primary" onclick="go('confess')">nexttttt ❤️</button>
+      </section>
+
+      <!-- 4 CONFESS -->
+      <section class="screen" data-screen="confess">
+        <div class="emoji-big">💌</div>
+        <div class="card">
+          <h2>Pranneee ❤️</h2>
+          <p class="muted">youuu alreadyyyyy knewwwww naaa...</p>
+          <p class="muted">myyyyy answerrrrrrr isssssss...</p>
+          <p class="muted" style="font-size:18px; font-weight:700;">YASSSSSSSSS ❤️🫂</p>
+          <p class="muted" style="font-size:18px; font-weight:700;">I Loveeee YOUUU</p>
+        </div>
+        <div class="row">
+          <button class="btn btn-yes" onclick="answerYes()">❤️ come hereeeee</button>
+          <button class="btn btn-no" onclick="answerNo()">❤️ huggggg meeeee</button>
+        </div>
+      </section>
+
+
+      <!-- 7 YES -->
+      <section class="screen" data-screen="yes">
+        <div class="hearts" id="hearts"></div>
+        <div class="emoji-big">😳💖</div>
+        <div class="card" style="max-height:50vh; overflow-y:auto;">
+          <p>when i read this in my databaseee, i'm literally gonna cryyyyy 😭❤️</p>
+          <p>i don't know what to sayyy... but i'll try to make you smile alwayssss, promise 💫💗</p>
+          <p>Jusssttt clarifyinggg Do I get to call you my girlfriendddd???</p>
+
+        </div>
+        <div class="row">
+          <button class="btn btn-soft" onclick="go('polaroid')">a little gifttt 🎁✨</button>
+          <button class="btn btn-primary" onclick="go('chat')">replyyyy 💬❤️</button>
+        </div>
+      </section>
+
+      <!-- 8 POLAROID (NEW) -->
+      <section class="screen" data-screen="polaroid">
+        <div class="emoji-big">🎁</div>
+        <div class="polaroid">Youuu areeeee myyyyy favoriteeeee personnnn!!! 🥹💖</div>
+        <div class="row">
+          <button class="btn btn-soft" onclick="go('heartgame')">playyyy 🎈✨</button>
+          <button class="btn btn-primary" onclick="go('chat')">replyyyy 💬❤️</button>
+        </div>
+      </section>
+
+      <!-- 9 HEART GAME (NEW) -->
+      <section class="screen" data-screen="heartgame">
+        <div class="emoji-big">🎈</div>
+        <h2>Catch the Hearts 💖</h2>
+        <p class="muted">Tap as many as you Cannn in 15s</p>
+        <div class="heartgame" id="heartgame">
+          <div class="score" id="score">0 💖</div>
+        </div>
+        <div class="row">
+          <button class="btn btn-soft" onclick="startHeartGame()">Starttttt ▶️</button>
+          <button class="btn btn-primary" onclick="go('chat')">Doneeee 💬</button>
+        </div>
+      </section>
+
+      <!-- 10 CHAT -->
+      <section class="screen" data-screen="chat">
+        <div class="emoji-big">💌</div>
+        <div class="card" style="width:100%;">
+          <h2 style="font-size:20px;">say somethinggg 💬</h2>
+          <input type="text" id="senderName" placeholder="your nameeee (optionalttt da)" style="margin-bottom:8px;" />
+          <textarea id="msg" rows="3" placeholder="typeeeee hereeeee 😭"></textarea>
+          <button class="btn btn-primary" style="width:100%; margin-top:10px;" id="sendBtn" onclick="sendMsg()">senddddd ❤️</button>
+        </div>
+      </section>
+
+      <!-- 11 REPLIES (RTDB live) -->
+      <section class="screen" data-screen="replies">
+        <div class="emoji-big">💖</div>
+        <div class="card" style="width:100%;">
+          <div class="replies" id="repliesList"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="pageturn">
+      <span id="pageLabel">page 1</span>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Firebase RTDB -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-app.js";
+  import { getDatabase, ref, push, set, onValue, serverTimestamp, query, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyATTXlrDkIgHWOArRynCYkYgIWMWjhQ4Ek",
+    authDomain: "idk123-acec6.firebaseapp.com",
+    databaseURL: "https://idk123-acec6-default-rtdb.firebaseio.com",
+    projectId: "idk123-acec6",
+    storageBucket: "idk123-acec6.firebasestorage.app",
+    messagingSenderId: "824610502820",
+    appId: "1:824610502820:web:22f04da50f1bad5128ce31",
+    measurementId: "G-VJX8FECW8D"
+  };
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // session id so all events from one visit are linked
+  const sid = (crypto.randomUUID && crypto.randomUUID()) || (Date.now()+"-"+Math.random().toString(36).slice(2,8));
+  window.__sid = sid;
+
+  window.logResponse = (type, value) => {
+    try {
+      const r = push(ref(db, "responses"));
+      set(r, { type, value, sid, createdAt: serverTimestamp() })
+        .catch(e => console.warn("logResponse failed", e));
+    } catch(e){ console.warn(e); }
+  };
+
+  window.sendMessageFb = async (text, name) => {
+    const r = push(ref(db, "messages"));
+    await set(r, { text, name: name || null, sid, createdAt: serverTimestamp() });
+  };
+
+  window.saveReasons = (list) => {
+    try {
+      const r = push(ref(db, "reasons"));
+      set(r, { list, sid, createdAt: serverTimestamp() })
+        .catch(e => console.warn("saveReasons failed", e));
+    } catch(e){ console.warn(e); }
+  };
+
+  window.saveScore = (score) => {
+    try {
+      const r = push(ref(db, "scores"));
+      set(r, { score, sid, createdAt: serverTimestamp() })
+        .catch(e => console.warn(e));
+    } catch(e){ console.warn(e); }
+  };
+
+  // Live listener for replies (RTDB path: /replies)
+  window.subscribeReplies = (cb) => {
+    const q = query(ref(db, "replies"), orderByChild("createdAt"), limitToLast(30));
+    onValue(q, snap => {
+      const arr = [];
+      snap.forEach(c => { arr.push({ id:c.key, ...c.val() }); });
+      arr.reverse();
+      cb(arr);
+    });
+  };
+</script>
+
+<script>
+  /* Vibration helper */
+  function vibe(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+
+  /* Story navigation */
+  const order = ["intro","feeling","reasons","confess","pakka","sorry","yes","polaroid","heartgame","chat","replies"];
+  const pageMap = {intro:1, feeling:2, reasons:3, confess:4, pakka:4, sorry:5, yes:5, polaroid:6, heartgame:7, chat:8, replies:9};
+  const chapters = {intro:"chapter i", feeling:"chapter ii", reasons:"chapter iii", confess:"chapter iv", pakka:"chapter iv½", sorry:"the end 💖", yes:"the best page ✨", polaroid:"a little gift 🎁", heartgame:"catch hearts 🎈", chat:"...", replies:"replies 💖"};
+  const total = 9;
+
+  const dotsEl = document.getElementById("dots");
+  for(let i=0;i<total;i++){ const d=document.createElement("div"); d.className="dot"; dotsEl.appendChild(d); }
+  function setDots(n){
+    [...dotsEl.children].forEach((d,i)=>d.classList.toggle("on", i<n));
+    document.getElementById("pageLabel").textContent = `page ${n} of ${total}`;
+  }
+
+  let current = "intro";
+  function go(name){
+    if(name===current) return;
+    vibe(15);
+    const cur = document.querySelector(`.screen[data-screen="${current}"]`);
+    const nxt = document.querySelector(`.screen[data-screen="${name}"]`);
+    if(!nxt) return;
+    cur.classList.remove("active");
+    nxt.classList.add("active");
+    current = name;
+    setDots(pageMap[name]);
+    document.getElementById("chapter").textContent = chapters[name];
+    if(name==="feeling") runTypewriter();
+    if(name==="yes"){ spawnHearts(); fireConfetti(); vibe([60,40,60,40,140]); }
+    if(name==="pakka") vibe([20,30,20]);
+    if(name==="sorry") vibe(40);
+    if(name==="replies") loadRepliesOnce();
+  }
+  window.go = go;
+  setDots(1);
+
+  /* Tap micro-vibration on every button */
+  document.addEventListener("click", e=>{
+    if(e.target.closest(".btn")) vibe(10);
+  });
+
+  /* Typewriter */
+  function runTypewriter(){
+    const el = document.getElementById("tw");
+    const text = "I justttt wanted to sayyy... I Loveee Youuuuuu ❤️🫂";
+    el.textContent = ""; let i=0;
+    const id = setInterval(()=>{
+      i++; el.textContent = text.slice(0,i);
+      if(i>=text.length) clearInterval(id);
+    }, 38);
+  }
+
+  /* Answers */
+  window.answerYes = ()=>{ window.logResponse && window.logResponse("confession","YES"); vibe([30,40,80]); go("yes"); };
+  window.answerNo  = ()=>{ window.logResponse && window.logResponse("confession","NO"); vibe([30,40,80]); go("yes"); };
+  window.pakkaYes  = ()=>{ window.logResponse && window.logResponse("pakka","YES_SURE"); vibe(40); go("sorry"); };
+  window.pakkaNo   = ()=>{ window.logResponse && window.logResponse("pakka","MISTAKE"); vibe([30,40,80]); go("yes"); };
+
+  /* Chat send */
+  window.sendMsg = async ()=>{
+    const ta = document.getElementById("msg");
+    const nm = document.getElementById("senderName");
+    const text = ta.value.trim();
+    const name = nm.value.trim();
+    if(!text) { vibe(80); toast("likh to do pehleeee pranneeeee 😭❤️"); return; }
+    const btn = document.getElementById("sendBtn");
+    btn.disabled = true; btn.textContent = "sendinggg...";
+    try{
+      await window.sendMessageFb(text, name);
+      ta.value = "";
+      vibe([40,30,80]);
+      toast("sentddd 💌 aa gyaaaa mere paas 🥹❤️");
+    } catch(e){ console.error(e); toast("couldn't sendddd, try againnnn plejjjj 🥺"); vibe(150); }
+    btn.disabled = false; btn.textContent = "senddddd ❤️";
+  };
+
+  /* Toast */
+  function toast(msg){
+    const t = document.getElementById("toast");
+    t.textContent = msg; t.classList.add("show");
+    setTimeout(()=>t.classList.remove("show"), 2400);
+  }
+
+  /* Floating hearts */
+  function spawnHearts(){
+    const wrap = document.getElementById("hearts");
+    wrap.innerHTML = "";
+    const emojis = ["💖","💗","💕","💞","✨","💘"];
+    for(let i=0;i<24;i++){
+      const s = document.createElement("span");
+      s.className = "heart";
+      s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      s.style.left = Math.random()*100 + "%";
+      s.style.fontSize = (1 + Math.random()*1.4) + "rem";
+      s.style.animationDuration = (5 + Math.random()*5) + "s";
+      s.style.animationDelay = (Math.random()*3) + "s";
+      wrap.appendChild(s);
+    }
+  }
+
+  /* Confetti */
+  const cvs = document.getElementById("confetti");
+  const ctx = cvs.getContext("2d");
+  function resize(){ cvs.width = innerWidth; cvs.height = innerHeight; }
+  resize(); addEventListener("resize", resize);
+  let pieces = [], rafId = null;
+  function fireConfetti(){
+    const colors = ["#ff7eb3","#b388ff","#80b3ff","#ffd166","#ff5a8a","#7ee0d1"];
+    pieces = [];
+    for(let i=0;i<160;i++){
+      pieces.push({
+        x: cvs.width/2 + (Math.random()-.5)*100,
+        y: cvs.height/2,
+        vx: (Math.random()-.5)*10,
+        vy: Math.random()*-12 - 4,
+        g: 0.35 + Math.random()*0.2,
+        size: 6 + Math.random()*6,
+        rot: Math.random()*Math.PI,
+        vr: (Math.random()-.5)*0.3,
+        color: colors[Math.floor(Math.random()*colors.length)],
+        life: 0
+      });
+    }
+    if(rafId) cancelAnimationFrame(rafId);
+    tick();
+  }
+  function tick(){
+    ctx.clearRect(0,0,cvs.width,cvs.height);
+    pieces.forEach(p=>{
+      p.vy += p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life++;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.5);
+      ctx.restore();
+    });
+    pieces = pieces.filter(p=>p.y < cvs.height+30 && p.life<260);
+    if(pieces.length) rafId = requestAnimationFrame(tick);
+  }
+
+  /* Heart tap game */
+  let gameTimer=null, gameSpawn=null, score=0;
+  window.startHeartGame = ()=>{
+    const board = document.getElementById("heartgame");
+    const scoreEl = document.getElementById("score");
+    score = 0; scoreEl.textContent = "0 💖";
+    [...board.querySelectorAll(".tapheart")].forEach(n=>n.remove());
+    if(gameTimer) clearTimeout(gameTimer);
+    if(gameSpawn) clearInterval(gameSpawn);
+    vibe(20);
+    gameSpawn = setInterval(()=>{
+      const h = document.createElement("span");
+      h.className = "tapheart";
+      h.textContent = ["💖","💗","💕"][Math.floor(Math.random()*3)];
+      h.style.left = (Math.random()*85+5) + "%";
+      h.style.animationDuration = (2 + Math.random()*1.5) + "s";
+      h.onclick = ()=>{ score++; scoreEl.textContent = score+" 💖"; vibe(15); h.remove(); };
+      board.appendChild(h);
+      setTimeout(()=>h.remove(), 3500);
+    }, 380);
+    gameTimer = setTimeout(()=>{
+      clearInterval(gameSpawn); gameSpawn=null;
+      window.saveScore && window.saveScore(score);
+      vibe([40,40,80]);
+      toast("time's upppp! scoreeeee: "+score+" 💖");
+    }, 15000);
+  };
+
+  /* Replies live (RTDB) */
+  let repliesSubbed = false;
+  function loadRepliesOnce(){
+    if(repliesSubbed) return;
+    if(!window.subscribeReplies) { setTimeout(loadRepliesOnce, 300); return; }
+    repliesSubbed = true;
+    window.subscribeReplies(arr=>{
+      const wrap = document.getElementById("repliesList");
+      if(!arr.length){ wrap.innerHTML = ""; return; }
+      wrap.innerHTML = "";
+      arr.forEach(r=>{
+        const d = document.createElement("div");
+        d.className = "reply";
+        const t = r.createdAt ? new Date(r.createdAt).toLocaleString() : "";
+        d.innerHTML = `<div>${escapeHtml(r.text||"")}</div><small>${escapeHtml(r.from||"him")} • ${t}</small>`;
+        wrap.appendChild(d);
+      });
+      vibe(15);
+    });
+  }
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+</script>
+</body>
+</html>
